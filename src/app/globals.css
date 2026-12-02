@@ -4,112 +4,116 @@
 
 @layer base {
   :root {
-    --background: 222 83% 6%; /* Very dark blue, almost black */
-    --foreground: 210 40% 96%; /* Light grey/off-white for text */
-
-    --card: 222 70% 10%; /* Darker blue card, slightly lighter than page bg */
-    --card-foreground: 210 40% 94%;
-
-    --popover: 222 70% 9%; /* Popover background */
-    --popover-foreground: 210 40% 94%; /* Popover text */
-
-    --primary: 210 100% 70%; /* Brighter blue for headings, CTAs */
-    --primary-foreground: 222 83% 10%; /* Dark text on primary buttons for contrast */
-
-    --secondary: 240 50% 30%; /* A different blue/purple for secondary elements */
-    --secondary-foreground: 210 40% 92%;
-
-    --muted: 222 30% 20%; /* For less important elements or subtle backgrounds */
-    --muted-foreground: 210 30% 75%; /* Muted text */
-
-    --accent: 200 100% 65%; /* Cyan/Teal accent for links or specific highlights */
-    --accent-foreground: 222 83% 8%; /* Dark text on accent */
-
-    --destructive: 0 70% 55%;
+    /* Ink / charcoal palette, single cool-blue accent */
+    --background: 216 22% 8%;        /* ~#101318 */
+    --foreground: 220 14% 96%;       /* ~#F4F5F7 */
+    --card: 213 24% 12%;             /* ~#171D25 surface */
+    --card-foreground: 220 14% 96%;
+    --popover: 213 24% 12%;
+    --popover-foreground: 220 14% 96%;
+    --primary: 205 92% 64%;          /* accent */
+    --primary-foreground: 216 22% 8%;
+    --secondary: 213 20% 16%;
+    --secondary-foreground: 220 14% 96%;
+    --muted: 213 20% 16%;
+    --muted-foreground: 215 12% 66%; /* ~#A0A8B3 */
+    --accent: 205 92% 64%;
+    --accent-foreground: 216 22% 8%;
+    --destructive: 0 70% 60%;
     --destructive-foreground: 0 0% 98%;
+    --border: 213 16% 20%;
+    --input: 213 20% 14%;
+    --ring: 205 92% 64%;
+    --radius: 0.75rem;
 
-    --border: 222 40% 18%; /* Subtle borders, slightly lighter than cards */
-    --input: 222 40% 15%; /* Input field background */
-    --ring: 210 100% 75%; /* Focus rings (brighter blue) */
-    --radius: 0.5rem;
-
-    --chart-1: hsl(var(--primary));
-    --chart-2: hsl(var(--accent));
+    --chart-1: 205 92% 64%;
+    --chart-2: 190 80% 55%;
     --chart-3: 220 80% 60%;
     --chart-4: 200 70% 50%;
     --chart-5: 250 70% 60%;
   }
 
-  /* The .dark class can be used if you want to support light/dark toggle later,
-     but for now, these vars apply directly to :root making dark the default. */
-}
-
-@layer base {
   * {
     @apply border-border;
   }
-  body {
-    font-family: var(--font-geist-sans);
-  }
-  html, body {
-    min-height: 100vh;
-    @apply starry-night; /* Apply starry night background to whole page */
-    @apply text-foreground;
-  }
-  html {
-    /* Allow some space above anchored elements when navigating */
-    scroll-padding-top: 80px; 
-  }
+
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    color-scheme: dark;
   }
-  h1, h2, h3, h4, h5, h6 {
-    @apply text-primary; /* Make headings use primary color by default */
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-geist-sans), system-ui, sans-serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.3);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
-@keyframes animate-starry-night {
- from {
- background-position: 0 0;
+@layer components {
+  .section-label {
+    @apply font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground;
   }
- to {
- background-position: -200px -200px; /* Corresponds to background-size */
+  .section-title {
+    @apply text-3xl font-semibold tracking-tight text-foreground sm:text-4xl;
+  }
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-border px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground;
   }
 }
 
-.starry-night {
-  background-image:
-    radial-gradient(1px 1px at 20px 30px, hsl(var(--foreground) / 1), transparent),
-    radial-gradient(1px 1px at 40px 70px, hsl(var(--foreground) / 0.9), transparent),
-    radial-gradient(1px 1px at 90px 20px, hsl(var(--foreground) / 0.8), transparent),
-    radial-gradient(2px 2px at 130px 80px, hsl(var(--foreground) / 0.7), transparent),
-    radial-gradient(1.5px 1.5px at 160px 120px, hsl(var(--foreground) / 0.6), transparent),
-    radial-gradient(1px 1px at 50px 150px, hsl(var(--foreground) / 0.9), transparent),
-    radial-gradient(1.5px 1.5px at 100px 180px, hsl(var(--foreground) / 0.8), transparent),
-    radial-gradient(2px 2px at 180px 140px, hsl(var(--foreground) / 0.7), transparent);
-  background-size: 200px 200px;
-  animation: animate-starry-night 60s linear infinite; /* Adjust duration for speed */
-  background-color: hsl(var(--background));
-  background-attachment: fixed;
-}
+/* Scroll-reveal: content is visible by default; only hidden when JS has opted in
+   and the user has not asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .js-reveal [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
 
-/* Style for the active navigation link */
-.nav-link-active {
-  @apply text-accent font-semibold; /* Change text color and weight for active link */
-  border-bottom: 2px solid hsl(var(--accent)); /* Add an underline */
-  padding-bottom: 2px; /* Space between text and underline */
-}
-
-
-@layer utilities {
-  @keyframes fade-in-slide-up {
-    0% {
+  @keyframes rise {
+    from {
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(16px);
     }
-    100% {
+    to {
       opacity: 1;
-      transform: translateY(0);
+      transform: none;
     }
   }
+  .rise {
+    animation: rise 0.7s ease-out both;
+  }
+}
+
+/* Subtle hero grid texture */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, hsl(var(--border) / 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, hsl(var(--border) / 0.45) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 100%);
 }

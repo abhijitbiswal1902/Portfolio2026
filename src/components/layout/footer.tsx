@@ -1,25 +1,25 @@
-import Link from 'next/link';
-import { Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
+import type { Profile } from '@/data/types';
 
-export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
+export default function Footer({ profile }: { profile: Profile }) {
   return (
-    <footer className="border-t border-border/50 bg-card text-card-foreground">
-      <div className="container mx-auto flex flex-col items-center justify-between gap-6 px-4 py-10 md:flex-row md:px-6">
-        <p className="text-sm text-muted-foreground text-center md:text-left">
-          &copy; {currentYear} Abhijit Biswal. All rights reserved. <br className="sm:hidden"/>Designed & Built by Abhijit Biswal.
+    <footer className="border-t border-border">
+      <div className="wrap flex flex-col items-start justify-between gap-4 py-8 sm:flex-row sm:items-center">
+        <p className="text-sm text-muted-foreground">
+          &copy; {new Date().getFullYear()} {profile.name}
         </p>
-        <div className="flex gap-6">
-          <Link href="https://github.com/abhijitbiswal1902" target="_blank" rel="noopener noreferrer" aria-label="GitHub Profile" className="text-muted-foreground hover:text-primary transition-colors">
-            <Github className="h-6 w-6" />
-          </Link>
-          <Link href="https://www.linkedin.com/in/abhijit-biswal-b8559025b/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Profile" className="text-muted-foreground hover:text-primary transition-colors">
-            <Linkedin className="h-6 w-6" />
-          </Link>
-          <Link href="mailto:abhijitbiswal1902@gmail.com" aria-label="Email Me" className="text-muted-foreground hover:text-primary transition-colors">
-            <Mail className="h-6 w-6" />
-          </Link>
+        <div className="flex items-center gap-6 text-sm text-muted-foreground">
+          <a
+            href={profile.repo}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-foreground"
+          >
+            Source
+          </a>
+          <a href="#top" className="inline-flex items-center gap-1.5 transition-colors hover:text-foreground">
+            Back to top <ArrowUp className="h-4 w-4" aria-hidden />
+          </a>
         </div>
       </div>
     </footer>

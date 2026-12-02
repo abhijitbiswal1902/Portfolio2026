@@ -1,46 +1,44 @@
 import Image from 'next/image';
-import { Button } from '@/components/ui/button';
-import { Send, FileText } from 'lucide-react';
-import dp from "../images/dp.jpg"
-// import './about-me-section.css'; // Assuming you'll put the CSS here or in globals.css
-import Link from 'next/link';
+import type { Profile } from '@/data/types';
 
-export default function AboutMeSection() {
+export default function AboutMeSection({ profile }: { profile: Profile }) {
+  const { education, portrait } = profile;
   return (
-    <section id="about" className="w-full py-16 md:py-24 lg:py-32 bg-card">
-      <div className="container mx-auto px-4 md:px-6 py-10 md:py-16 border border-primary/20 shadow-[0px_-3px_20px_0px_hsl(var(--accent)/0.7),_0px_0px_30px_0px_hsl(var(--primary)/0.4),_5px_5px_20px_-5px_hsl(35_100%_55%/0.6)] rounded-xl">
-        <div className="grid gap-12 md:grid-cols-3 items-start">
-          <div className="md:col-span-1 flex flex-col items-center md:items-start">
-            <div className="relative w-56 h-56 md:w-72 md:h-72 rounded-full overflow-hidden shadow-xl border-4 border-primary/50 mb-6">
+    <section id="about" className="py-24 sm:py-32">
+      <div className="wrap grid gap-12 md:grid-cols-12">
+        <div className="md:col-span-4" data-reveal>
+          <p className="section-label">01 — About</p>
+          {portrait && (
+            <div className="relative mt-6 aspect-[4/5] w-full max-w-xs overflow-hidden rounded-2xl border border-border bg-card">
               <Image
-                src="/images/dp.jpg"
-                alt="Abhijit Biswal"
-                layout="fill"
-                objectFit="cover"
-                data-ai-hint="professional portrait developer"
-                className="transition-transform duration-500 hover:scale-110"
+                src={portrait.src}
+                alt={portrait.alt}
+                fill
+                sizes="(min-width: 768px) 320px, 80vw"
+                className="object-cover"
               />
             </div>
-            <div className="text-center md:text-left">
-              <h3 className="text-2xl font-semibold text-primary mb-2">Education</h3>
-              <p className="text-muted-foreground text-lg font-medium">Dayananda Sagar College of Engineering, Bangalore</p>
-              <p className="text-muted-foreground">B.Tech in Computer Science Engineering (Expected 2026)</p>
-              <p className="text-muted-foreground">CGPA: 8.82/10</p>
-            </div>
+          )}
+        </div>
+
+        <div className="md:col-span-8" data-reveal>
+          <h2 className="section-title max-w-2xl">
+            Engineering software that holds up outside the demo.
+          </h2>
+          <div className="mt-8 max-w-2xl space-y-5 text-lg leading-relaxed text-muted-foreground">
+            {profile.about.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
           </div>
 
-          <div className="md:col-span-2 space-y-6 text-center md:text-left">
-            <h2 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">About Me</h2>
-            <p className="text-muted-foreground leading-relaxed text-lg hover:text-primary transition-colors">
-              I am a driven and enthusiastic B.E. Computer Science student at Dayananda Sagar College of Engineering, with a strong foundation in full-stack development, AI/ML, and blockchain technologies. I am passionate about creating innovative and impactful solutions that leverage cutting-edge technology.
-            </p>
-            <p className="text-muted-foreground leading-relaxed text-lg hover:text-primary transition-colors">
-              My experience includes developing AI-powered chatbots, building interactive web frontends, optimizing backend systems, and engineering secure blockchain applications. I thrive in collaborative environments and am always eager to learn and tackle new challenges to contribute to meaningful projects.
-            </p>
-            <p className="text-muted-foreground leading-relaxed text-lg hover:text-primary transition-colors">
-              I am actively seeking opportunities to apply my skills in real-world scenarios and contribute to the advancement of technology.
-            </p>
-          </div>
+          <dl className="mt-10 max-w-2xl border-t border-border pt-6 text-sm">
+            <dt className="section-label">Education</dt>
+            <dd className="mt-2 text-foreground">{education.institution}</dd>
+            <dd className="text-muted-foreground">
+              {education.degree}, {education.graduation}
+              {education.cgpa ? ` · CGPA ${education.cgpa}` : ''}
+            </dd>
+          </dl>
         </div>
       </div>
     </section>
